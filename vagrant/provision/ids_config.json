@@ -1,0 +1,18 @@
+{
+    "dashboard_url": "http://192.168.56.1:3000",
+    "alert_endpoint": "/api/alerts",
+    "check_interval": 2,
+    "monitored_logs": [
+        "/var/log/auth.log",
+        "/var/log/syslog",
+        "/var/log/nginx/vulnerable-app-access.log",
+        "/var/log/nginx/vulnerable-app-error.log",
+        "/var/log/snort/alert"
+    ],
+    "monitored_files": [
+        "/etc/passwd",
+        "/etc/shadow",
+        "/etc/ssh/sshd_config",
+        "/etc/sudoers"
+    ]
+}

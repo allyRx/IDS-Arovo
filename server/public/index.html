@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="IDS-Arovo - Système de Détection d'Intrusion en Temps Réel">
+    <title>🛡️ IDS-Arovo | Tableau de Bord - Détection d'Intrusion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- ─── Arrière-plan animé ─── -->
+    <div class="bg-grid"></div>
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+    <div class="bg-glow glow-3"></div>
+
+    <!-- ─── En-tête ─── -->
+    <header id="app-header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 40 40" fill="none">
+                        <path d="M20 4L4 12v16l16 8 16-8V12L20 4z" stroke="url(#shield-grad)" stroke-width="2" fill="none"/>
+                        <path d="M20 8L8 14v12l12 6 12-6V14L20 8z" fill="url(#shield-grad)" opacity="0.15"/>
+                        <path d="M15 20l3 3 7-7" stroke="url(#shield-grad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <defs>
+                            <linearGradient id="shield-grad" x1="0" y1="0" x2="40" y2="40">
+                                <stop offset="0%" stop-color="#00f5d4"/>
+                                <stop offset="100%" stop-color="#7b2ff7"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <h1>IDS-Arovo</h1>
+                    <span class="logo-subtitle">Système de Détection d'Intrusion</span>
+                </div>
+            </div>
+        </div>
+        <div class="header-center">
+            <div class="connection-status" id="connection-status">
+                <span class="status-dot"></span>
+                <span class="status-text">Connexion...</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="header-time" id="header-time"></div>
+            <button class="btn-glass btn-clear" id="btn-clear" title="Effacer toutes les alertes">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="3,6 5,6 21,6"/>
+                    <path d="M19,6v14a2,2,0,0,1-2,2H7a2,2,0,0,1-2-2V6m3,0V4a2,2,0,0,1,2-2h4a2,2,0,0,1,2,2v2"/>
+                </svg>
+                Effacer
+            </button>
+            <button class="btn-glass btn-sound" id="btn-sound" title="Activer/Désactiver le son">
+                🔔
+            </button>
+        </div>
+    </header>
+
+    <!-- ─── Contenu Principal ─── -->
+    <main id="app-main">
+        <!-- ─── Cartes de Statistiques ─── -->
+        <section class="stats-grid" id="stats-section">
+            <div class="stat-card stat-total" id="stat-total">
+                <div class="stat-icon">📊</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="stat-total-value">0</div>
+                    <div class="stat-label">Total Alertes</div>
+                </div>
+                <div class="stat-trend" id="stat-total-trend">—</div>
+            </div>
+            <div class="stat-card stat-critical" id="stat-critical">
+                <div class="stat-icon">🔴</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="stat-critical-value">0</div>
+                    <div class="stat-label">Critique</div>
+                </div>
+                <div class="stat-ring">
+                    <svg viewBox="0 0 36 36">
+                        <circle class="ring-bg" cx="18" cy="18" r="15.5" fill="none" stroke-width="3"/>
+                        <circle class="ring-fg ring-critical" id="ring-critical" cx="18" cy="18" r="15.5" fill="none" stroke-width="3" stroke-dasharray="0 100"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="stat-card stat-high" id="stat-high">
+                <div class="stat-icon">🟠</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="stat-high-value">0</div>
+                    <div class="stat-label">Élevé</div>
+                </div>
+                <div class="stat-ring">
+                    <svg viewBox="0 0 36 36">
+                        <circle class="ring-bg" cx="18" cy="18" r="15.5" fill="none" stroke-width="3"/>
+                        <circle class="ring-fg ring-high" id="ring-high" cx="18" cy="18" r="15.5" fill="none" stroke-width="3" stroke-dasharray="0 100"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="stat-card stat-medium" id="stat-medium">
+                <div class="stat-icon">🟡</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="stat-medium-value">0</div>
+                    <div class="stat-label">Moyen</div>
+                </div>
+                <div class="stat-ring">
+                    <svg viewBox="0 0 36 36">
+                        <circle class="ring-bg" cx="18" cy="18" r="15.5" fill="none" stroke-width="3"/>
+                        <circle class="ring-fg ring-medium" id="ring-medium" cx="18" cy="18" r="15.5" fill="none" stroke-width="3" stroke-dasharray="0 100"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="stat-card stat-low" id="stat-low">
+                <div class="stat-icon">🔵</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="stat-low-value">0</div>
+                    <div class="stat-label">Faible / Info</div>
+                </div>
+                <div class="stat-ring">
+                    <svg viewBox="0 0 36 36">
+                        <circle class="ring-bg" cx="18" cy="18" r="15.5" fill="none" stroke-width="3"/>
+                        <circle class="ring-fg ring-low" id="ring-low" cx="18" cy="18" r="15.5" fill="none" stroke-width="3" stroke-dasharray="0 100"/>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── Section Centrale : Chronologie + Types + Attaquants ─── -->
+        <section class="middle-grid">
+            <!-- Graphique Chronologique -->
+            <div class="panel panel-timeline" id="panel-timeline">
+                <div class="panel-header">
+                    <h2>📈 Chronologie des Alertes</h2>
+                    <span class="panel-badge">En direct</span>
+                </div>
+                <div class="panel-body">
+                    <div class="timeline-chart" id="timeline-chart">
+                        <canvas id="timeline-canvas"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Distribution des Types d'Attaques -->
+            <div class="panel panel-types" id="panel-types">
+                <div class="panel-header">
+                    <h2>🎯 Types d'Attaques</h2>
+                </div>
+                <div class="panel-body">
+                    <div class="type-bars" id="type-bars">
+                        <div class="type-empty">Aucune attaque détectée</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top Attaquants -->
+            <div class="panel panel-attackers" id="panel-attackers">
+                <div class="panel-header">
+                    <h2>👤 Top Attaquants</h2>
+                </div>
+                <div class="panel-body">
+                    <div class="attacker-list" id="attacker-list">
+                        <div class="type-empty">Aucun attaquant détecté</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── Flux d'Alertes ─── -->
+        <section class="panel panel-alerts" id="panel-alerts">
+            <div class="panel-header">
+                <h2>🚨 Flux d'Alertes en Direct</h2>
+                <div class="alert-filters" id="alert-filters">
+                    <button class="filter-btn active" data-filter="all">Tout</button>
+                    <button class="filter-btn" data-filter="CRITICAL">Critique</button>
+                    <button class="filter-btn" data-filter="HIGH">Élevé</button>
+                    <button class="filter-btn" data-filter="MEDIUM">Moyen</button>
+                    <button class="filter-btn" data-filter="LOW">Faible</button>
+                    <button class="filter-btn" data-filter="INFO">Info</button>
+                </div>
+            </div>
+            <div class="panel-body alert-feed-body">
+                <div class="alert-feed" id="alert-feed">
+                    <div class="alert-empty" id="alert-empty">
+                        <div class="empty-icon">🛡️</div>
+                        <div class="empty-title">En attente d'alertes...</div>
+                        <div class="empty-text">Lancez les scripts d'attaque pour voir les détections en temps réel</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ─── Son d'alerte ─── -->
+    <audio id="alert-sound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=" type="audio/wav">
+    </audio>
+
+    <!-- ─── Conteneur de Notifications Toast ─── -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>

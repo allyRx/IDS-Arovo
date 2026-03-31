@@ -13,7 +13,7 @@ import sys
 import http.client
 
 DASHBOARD_URL = sys.argv[1] if len(sys.argv) > 1 else "localhost"
-DASHBOARD_PORT = int(sys.argv[2]) if len(sys.argv) > 2 else 3000
+DASHBOARD_PORT = int(sys.argv[2]) if len(sys.argv) > 2 else 5000
 
 BANNER = """
 ╔════════════════════════════════════════════════════╗

@@ -1,5 +1,5 @@
 {
-    "dashboard_url": "http://192.168.56.1:3000",
+    "dashboard_url": "http://192.168.56.1:5000",
     "alert_endpoint": "/api/alerts",
     "check_interval": 2,
     "monitored_logs": [

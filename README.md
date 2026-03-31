@@ -11,9 +11,9 @@
 │  PC LOCAL (Machine Hôte)          │       │  VM VAGRANT (Machine Cible)      │
 │                                   │       │  IP : 192.168.56.10              │
 │  ┌─────────────────────────────┐  │       │                                  │
-│  │  📊 Dashboard Web (:3000)   │  │       │  ┌────────────────────────────┐  │
+│  │  📊 Dashboard Web (:5000)   │  │       │  ┌────────────────────────────┐  │
 │  │  Express + Socket.IO        │◀─┼───────┼──│  🛡️ Agent IDS (Python)     │  │
-│  │  http://localhost:3000      │  │alertes│  │  • Surveillance auth.log   │  │
+│  │  http://localhost:5000      │  │alertes│  │  • Surveillance auth.log   │  │
 │  └─────────────────────────────┘  │(HTTP) │  │  • Surveillance nginx      │  │
 │                                   │       │  │  • Surveillance Snort       │  │
 │  ┌─────────────────────────────┐  │       │  │  • Intégrité des fichiers  │  │
@@ -63,7 +63,7 @@ npm install
 ```bash
 cd server
 npm start
-# ✅ Dashboard disponible sur http://localhost:3000
+# ✅ Dashboard disponible sur http://localhost:5000
 ```
 
 ### Étape 3 : Lancer la VM Vagrant (Terminal 2)
@@ -116,7 +116,7 @@ python3 directory_traversal.py 192.168.56.10
 Ouvrez votre navigateur sur :
 
 ```
-http://localhost:3000
+http://localhost:5000
 ```
 
 Les alertes apparaissent en **temps réel** au fur et à mesure que les attaques sont détectées !
@@ -132,7 +132,7 @@ Si vous voulez tester le dashboard **sans lancer la VM Vagrant** :
 cd server && npm start
 
 # Terminal 2 : Simulateur d'alertes
-python3 attacks/simulate_alerts.py localhost 3000
+python3 attacks/simulate_alerts.py localhost 5000
 # → Envoie 24 alertes simulées au dashboard
 ```
 
@@ -254,7 +254,7 @@ vagrant destroy ids-target
 | La VM ne démarre pas | Vérifier que VirtualBox est installé : `vboxmanage --version` |
 | Pas d'alertes sur le dashboard | Vérifier l'agent : `vagrant ssh ids-target -c "sudo systemctl status ids_agent"` |
 | Erreur de réseau VM | Vérifier l'IP : `vagrant ssh ids-target -c "ip addr show"` |
-| Dashboard inaccessible | Vérifier que le serveur tourne : `curl http://localhost:3000/api/health` |
+| Dashboard inaccessible | Vérifier que le serveur tourne : `curl http://localhost:5000/api/health` |
 | Scripts d'attaque bloqués | Installer les outils : `sudo apt-get install nmap hydra hping3` |
 
 ---

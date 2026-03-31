@@ -572,6 +572,100 @@ class FileIntegrityMonitor:
 
 
 # ─────────────────────────────────────────────────────────
+# Packet Sniffer Monitor (ICMP/TCP)
+# ─────────────────────────────────────────────────────────
+class PacketSnifferMonitor:
+    def __init__(self):
+        self.alerts = []
+        self.ping_count = {}
+        self.syn_count = {}
+        self.thread = threading.Thread(target=self._sniff_loop, daemon=True)
+        self.thread.start()
+
+    def _sniff_loop(self):
+        try:
+            # Capturer ICMP (Ping) et TCP SYN (Scan de ports)
+            cmd = ['tcpdump', '-l', '-n', '-i', 'any', 'icmp', 'or', '(tcp[tcpflags] & tcp-syn != 0 and tcp[tcpflags] & tcp-ack == 0)']
+            process = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
+            for line in iter(process.stdout.readline, ''):
+                self._analyze_packet(line.strip())
+        except Exception as e:
+            logger.error(f"PacketSniffer error: {e}")
+
+    def _analyze_packet(self, line):
+        if not line:
+            return
+        
+        now = time.time()
+        
+        # Exemple ICMP: "15:47:32.123456 IP 192.168.1.100 > 192.168.1.50: ICMP echo request..."
+        if "ICMP echo request" in line:
+            match = re.search(r"IP (\d+\.\d+\.\d+\.\d+) >", line)
+            if match:
+                src_ip = match.group(1)
+                
+                # Cleanup and track
+                if src_ip not in self.ping_count:
+                    self.ping_count[src_ip] = []
+                self.ping_count[src_ip].append(now)
+                self.ping_count[src_ip] = [t for t in self.ping_count[src_ip] if now - t < 10]
+                
+                count = len(self.ping_count[src_ip])
+                if count == 1:
+                    # Premier ping
+                    self.alerts.append({
+                        "type": "SNORT_ALERT",
+                        "severity": "INFO",
+                        "message": f"Ping (ICMP request) reçu de {src_ip}",
+                        "source": "packet_sniffer",
+                        "details": {"source_ip": src_ip, "raw": line}
+                    })
+                elif count == 10:
+                    # Flood de ping
+                    self.alerts.append({
+                        "type": "DOS_ATTACK",
+                        "severity": "CRITICAL",
+                        "message": f"Flood ICMP (Ping) détecté depuis {src_ip}",
+                        "source": "packet_sniffer",
+                        "details": {"source_ip": src_ip, "count": count}
+                    })
+                    
+        # Exemple TCP SYN: "15:47:32.123 IP 192.168.1.100.12345 > 192.168.1.50.80: Flags [S]..."
+        elif "Flags [S]" in line:
+            match = re.search(r"IP (\d+\.\d+\.\d+\.\d+)\.\d+ > (\d+\.\d+\.\d+\.\d+)\.(\d+):", line)
+            if match:
+                src_ip = match.group(1)
+                dest_ip = match.group(2)
+                dest_port = match.group(3)
+                
+                # Cleanup and track
+                if src_ip not in self.syn_count:
+                    self.syn_count[src_ip] = set()
+                self.syn_count[src_ip].add(dest_port)
+                
+                if len(self.syn_count[src_ip]) == 10: # Si 10 ports différents scannés
+                    self.alerts.append({
+                        "type": "PORT_SCAN",
+                        "severity": "MEDIUM",
+                        "message": f"Scan de ports détecté depuis {src_ip} (TCP SYN)",
+                        "source": "packet_sniffer",
+                        "details": {"source_ip": src_ip, "ports_scanned": len(self.syn_count[src_ip])}
+                    })
+
+    def check(self):
+        # Envoyer les alertes mises en file d'attente
+        while self.alerts:
+            a = self.alerts.pop(0)
+            send_alert(
+                alert_type=a["type"],
+                severity=a["severity"],
+                message=a["message"],
+                source=a["source"],
+                details=a["details"]
+            )
+
+
+# ─────────────────────────────────────────────────────────
 # Network Monitor
 # ─────────────────────────────────────────────────────────
 class NetworkMonitor:
@@ -700,6 +794,7 @@ def main():
         WebLogMonitor(),
         SnortMonitor(),
         FileIntegrityMonitor(),
+        PacketSnifferMonitor(),
         NetworkMonitor(),
         SystemMonitor(),
     ]

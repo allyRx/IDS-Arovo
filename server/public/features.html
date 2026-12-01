@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="IDS-Arovo – Fonctionnalités du tableau de bord et de l'agent IDS" />
+  <title>🛡️ IDS-Arovo | Fonctionnalités</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <!-- Arrière-plan animé -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow glow-1"></div>
+  <div class="bg-glow glow-2"></div>
+  <div class="bg-glow glow-3"></div>
+
+  <!-- En-tête -->
+  <header id="app-header">
+    <div class="header-left">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 40 40" fill="none">
+            <path d="M20 4L4 12v16l16 8 16-8V12L20 4z" stroke="url(#shield-grad)" stroke-width="2" fill="none"/>
+            <path d="M20 8L8 14v12l12 6 12-6V14L20 8z" fill="url(#shield-grad)" opacity="0.15"/>
+            <path d="M15 20l3 3 7-7" stroke="url(#shield-grad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="shield-grad" x1="0" y1="0" x2="40" y2="40">
+                <stop offset="0%" stop-color="#00f5d4"/>
+                <stop offset="100%" stop-color="#7b2ff7"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <h1>IDS-Arovo</h1>
+          <span class="logo-subtitle">Système de Détection d'Intrusion</span>
+        </div>
+      </div>
+    </div>
+    <div class="header-center"></div>
+    <div class="header-right">
+      <a href="/" class="btn-glass" title="Revenir à l'accueil">Accueil</a>
+      <a href="/features.html" class="btn-glass" title="Vous êtes ici">Fonctionnalités</a>
+    </div>
+  </header>
+
+  <!-- Contenu principal -->
+  <main id="app-main">
+    <section class="panel">
+      <div class="panel-header">
+        <h1>Fonctionnalités</h1>
+      </div>
+      <div class="panel-body">
+        <p>IDS-Arovo combine un agent IDS léger en Python et un tableau de bord web moderne pour offrir une supervision sécurité claire, réactive et en temps réel.</p>
+        <ul style="margin-top:12px; padding-left:18px; display:flex; flex-direction:column; gap:6px;">
+          <li>Analyse temps réel via Socket.IO (flux d'alertes en direct, indicateurs dynamiques)</li>
+          <li>Agent IDS Python — collecte et corrélation des événements système et applicatifs</li>
+          <li>Sources surveillées (exemples) : auth.log SSH, logs Nginx, tentatives de scan/DoS, intégrité fichiers, métriques système</li>
+          <li>Niveaux de sévérité normalisés : CRITICAL, HIGH, MEDIUM, LOW, INFO</li>
+          <li>Chronologie interactive des alertes et compteurs par niveau</li>
+          <li>Filtres rapides par sévérité et recherche contextuelle</li>
+          <li>Top attaquants (agrégation par IP/source) et répartition par type d'attaque</li>
+          <li>Effacement rapide des alertes depuis l'interface (bouton « Effacer »)</li>
+          <li>Notifications visuelles (toasts), son d'alerte et support de synthèse vocale</li>
+          <li>Endpoints API REST pour intégration: ex. /api/alerts, /api/stats, /api/health</li>
+          <li>Scripts d'attaque de démonstration fournis (scan ports, brute force SSH, DoS, XSS, injection SQL, etc.)</li>
+          <li>Interface responsive, thème sombre premium, sans dépendance lourde côté client</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel" style="margin-top:16px;">
+      <div class="panel-header">
+        <h2>Bonnes pratiques d'utilisation</h2>
+      </div>
+      <div class="panel-body">
+        <ul style="padding-left:18px; display:flex; flex-direction:column; gap:6px;">
+          <li>Déployer le dashboard sur la machine cible ou dans le réseau interne d'administration.</li>
+          <li>Exécuter l'agent IDS avec des droits contrôlés et des chemins de logs explicites.</li>
+          <li>Activer/Tester les scripts de démo depuis une machine attaquante distincte.</li>
+          <li>Consulter le flux en direct et ajuster les filtres pour isoler les menaces.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel" style="margin-top:16px;">
+      <div class="panel-header">
+        <h2>Navigation</h2>
+      </div>
+      <div class="panel-body" style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a href="/" class="btn-glass">Accueil</a>
+        <a href="/features.html" class="btn-glass">Fonctionnalités</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
